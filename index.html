@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce Marketing Image Generator</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.14.2"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>AI Marketing Image Generator</h1>
+        <p>
+          Transform a simple product photo into four powerful, high-quality
+          marketing images.
+        </p>
+      </header>
+
+      <!-- Uploader View -->
+      <section id="uploader-view" class="view active">
+        <div id="upload-box">
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <img
+            src="https://storage.googleapis.com/gemini-ui-params/foll_upload_icon.svg"
+            alt="Upload Icon"
+            class="upload-icon"
+          />
+          <p>
+            <strong>Drag & drop a product photo here</strong> or click to
+            select a file.
+          </p>
+          <div class="aspect-ratio-container">
+            <label for="aspect-ratio-select">Aspect Ratio:</label>
+            <select id="aspect-ratio-select">
+              <option value="1:1" selected>Square (1:1)</option>
+              <option value="16:9">Landscape (16:9)</option>
+              <option value="9:16">Portrait (9:16)</option>
+            </select>
+          </div>
+          <button id="upload-button" class="btn-primary">
+            Upload Image
+          </button>
+        </div>
+      </section>
+
+      <!-- Loading View -->
+      <section id="loading-view" class="view">
+        <div class="spinner"></div>
+        <p id="loading-message">Preparing your images...</p>
+      </section>
+
+      <!-- Results View -->
+      <section id="results-view" class="view">
+        <div class="results-grid">
+          <div class="image-card">
+            <h2>Studio Shot</h2>
+            <img id="studio-image" src="" alt="AI generated studio shot of the product" />
+            <a id="download-studio" class="btn-secondary" href="#" download="studio-shot.jpeg"
+              >Download</a
+            >
+          </div>
+          <div class="image-card">
+            <h2>Lifestyle Shot</h2>
+            <img
+              id="lifestyle-image"
+              src=""
+              alt="AI generated lifestyle shot of the product in context"
+            />
+            <a
+              id="download-lifestyle"
+              class="btn-secondary"
+              href="#"
+              download="lifestyle-shot.jpeg"
+              >Download</a
+            >
+          </div>
+          <div class="image-card">
+            <h2>Feature Focus</h2>
+            <img
+              id="feature-image"
+              src=""
+              alt="AI generated close-up feature shot of the product"
+            />
+            <a
+              id="download-feature"
+              class="btn-secondary"
+              href="#"
+              download="feature-focus.jpeg"
+              >Download</a
+            >
+          </div>
+          <div class="image-card">
+            <h2>Ambiance Shot</h2>
+            <img
+              id="ambiance-image"
+              src=""
+              alt="AI generated artistic ambiance shot of the product"
+            />
+            <a
+              id="download-ambiance"
+              class="btn-secondary"
+              href="#"
+              download="ambiance-shot.jpeg"
+              >Download</a
+            >
+          </div>
+        </div>
+        <button id="reset-button" class="btn-primary">
+          Generate New Images
+        </button>
+      </section>
+
+      <!-- Error View -->
+       <section id="error-view" class="view">
+        <h2>Something went wrong</h2>
+        <p id="error-message">Could not generate images. Please try again.</p>
+        <button id="try-again-button" class="btn-primary">Try Again</button>
+      </section>
+    </main>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
